@@ -75,3 +75,48 @@ SELECT
 FROM furniture_data
 GROUP BY Product
 ORDER BY Average_Price DESC;
+
+use bindeshwari_interiors;
+show tables;
+
+SELECT @@hostname AS Server_Name, @@version AS MySQL_Version;
+status;
+SHOW VARIABLES WHERE Variable_name IN ('hostname', 'port', 'version', 'datadir');
+show tables;
+
+SELECT User, Host
+FROM mysql.user
+WHERE User = 'abc_project';
+
+ALTER USER 'abc_project'@'localhost'
+IDENTIFIED BY 'Sattam@123';
+GRANT ALL PRIVILEGES
+ON bindeshwari_interiors.*
+TO 'abc_project'@'localhost';
+
+CREATE USER IF NOT EXISTS
+'abc_project'@'127.0.0.1'
+IDENTIFIED BY 'Sattam@123!';
+
+GRANT SELECT
+ON bindeshwari_interiors.*
+TO 'abc_project'@'127.0.0.1';
+
+SELECT User, Host
+FROM mysql.user
+WHERE User = 'abc_project';
+
+RENAME USER
+'abc_project'@'localhost'
+TO 'bindeshwari_analyst'@'localhost',
+
+'abc_project'@'127.0.0.1'
+TO 'bindeshwari_analyst'@'127.0.0.1';
+
+ALTER USER
+'bindeshwari_analyst'@'localhost'
+IDENTIFIED BY 'Sattam@123';
+
+ALTER USER
+'bindeshwari_analyst'@'127.0.0.1'
+IDENTIFIED BY 'Sattam@123';
